@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index is a natural number at least three. The continued fraction is evaluated over the rational numbers.",
+      "id": "index-and-domain",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$t_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad(k=n-1,\\ldots,2).$$",
+      "id": "rational-tails",
+      "lean_fragment": "    let tail : ℚ :=\n      (List.range' 2 (n - 2)).foldr\n        (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t)\n        ((n : ℚ) + 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $1/t_2$ in lowest terms.",
+      "id": "reduced-denominator",
+      "lean_fragment": "let denominator : ℕ := ((1 : ℚ) / tail).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\implies \\bigl(a(n)=1\\lor\\operatorname{Prime}(a(n))\\bigr).$$",
+      "id": "one-or-prime",
+      "lean_fragment": "    let denominator : ℕ := ((1 : ℚ) / tail).den\n    denominator = 1 ∨ Nat.Prime denominator",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2fae674121e1d1cb1ca0fb8d8dbfb3d40ed1c9ef",
+  "reading": {
+    "en": {
+      "contribution": "This registration formalizes the original assertion with rational arithmetic, the stated starting index and terminal value, and the positive denominator after reduction.",
+      "credit": "Mohammed Bouras defines the continued fraction sequence and poses the first conjecture in the comments of his entry A372763 in the On-Line Encyclopedia of Integer Sequences.",
+      "motivation": "Bouras asks whether reducing his continued fractions leaves only one or a prime as the positive denominator at every index from three onward.",
+      "statement": "For each natural number $n\\ge 3$, define rational tails in descending order by\n\n$$t_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad(k=n-1,\\ldots,2).$$\n\nLet $a(n)$ be the positive denominator of $1/t_2$ in lowest terms. The conjecture asserts that\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\implies \\bigl(a(n)=1\\lor\\operatorname{Prime}(a(n))\\bigr).$$",
+      "title": "Bouras’s first conjecture on continued fraction denominators in OEIS A372763"
+    },
+    "zh": {
+      "contribution": "这份录题采用有理数运算，保留原文的起始下标与末项，并用约分后的正分母陈述原猜想。",
+      "credit": "Mohammed Bouras 在整数数列在线百科全书条目 A372763 中定义这个连分数数列，并在评论栏提出猜想一。",
+      "motivation": "Bouras 想知道对每个至少为三的下标，他定义的连分数约分后，其正分母是否总是一或素数。",
+      "statement": "对每个自然数 $n\\ge 3$，按下标递减的顺序定义有理数尾项\n\n$$t_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad(k=n-1,\\ldots,2).$$\n\n记 $a(n)$ 为 $1/t_2$ 化为最简分数后的正分母。猜想断言每一项都等于一或是素数。\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\implies \\bigl(a(n)=1\\lor\\operatorname{Prime}(a(n))\\bigr).$$",
+      "title": "Bouras 关于 OEIS A372763 连分数分母的第一条猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062940-62C6-BourasContinuedFractionDenominatorsAreOneOrPrime",
+  "review_scope": {
+    "boundary_cases": "At index three, the fold applies only the map for index two to the terminal value eight, producing the reduced fraction eight thirteenths.",
+    "correspondence": {
+      "conclusion": "At each admissible index the reduced positive denominator is one or is a natural prime.",
+      "correspondence": "A right fold over the consecutive natural indices starting at two makes the deepest application first. Lean then takes the normalized denominator of the reciprocal.",
+      "definitions": "Rational recursion builds the inner continued fraction from its terminal value. The reciprocal is reduced and the positive denominator is extracted.",
+      "hypotheses": "The sole restriction on the universally quantified natural index is that it be at least three, as required by the offset.",
+      "reviewer": "site-review-sIW6O-b0OYj5Y_n4Qj0sm_r0kQKXs4TJnJhzNMmD3F0",
+      "scope": "This is the whole first conjecture. The second conjecture addresses the multiplicity of each eligible prime, and the separately signed comment addresses record values.",
+      "source_statement": "The Name and Offset of OEIS entry A372763 define the sequence starting at three. Conjecture One in Comments asserts the property for every term."
+    },
+    "dependencies": "The target uses rational arithmetic and normalized denominators, standard lists with a right fold, and natural primality. Its two imports are both from Mathlib.",
+    "domains": "The index and the normalized denominator are natural numbers. The terminal value, all recurrence operations, and the outer reciprocal use rational arithmetic.",
+    "nonvacuity": "Index three satisfies the only domain condition. A comparison tail is the index minus the index divided by its predecessor. These comparison tails satisfy the same recurrence, are positive above index two, and vanish at index two. The terminal tail is strictly larger than its comparison value. Each recurrence map is strictly increasing on positive inputs, so all actual tails are positive.",
+    "preparer": "site-publication-2fae674121e1d1cb1ca0fb8d8dbfb3d40ed1c9ef",
+    "reviewer": "site-review-sIW6O-b0OYj5Y_n4Qj0sm_r0kQKXs4TJnJhzNMmD3F0",
+    "source_sha256": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7",
+    "target_digest": "4fd0118e8b59653118a0f728b9a9039b9482e992180af7d6c81bca2fb6e48c46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammed Bouras"
+    ],
+    "locator": "On-Line Encyclopedia of Integer Sequences entry A372763, Conjecture One in Comments, with the sequence defined in Name and Offset.",
+    "path": "README.md",
+    "prior_credit": "Mohammed Bouras introduced the denominator sequence and posed the conjecture in his On-Line Encyclopedia of Integer Sequences entry.",
+    "revision": "2fae674121e1d1cb1ca0fb8d8dbfb3d40ed1c9ef",
+    "sha256": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7"
+  },
+  "source_digest": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7",
+  "sources": {
+    "README.md": {
+      "sha256": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Rat.Defs\nimport Mathlib.Data.Nat.Prime.Defs\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    let tail : ℚ :=\n      (List.range' 2 (n - 2)).foldr\n        (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t)\n        ((n : ℚ) + 5)\n    let denominator : ℕ := ((1 : ℚ) / tail).den\n    denominator = 1 ∨ Nat.Prime denominator\n",
+    "state": "preparing",
+    "target_digest": "4fd0118e8b59653118a0f728b9a9039b9482e992180af7d6c81bca2fb6e48c46"
+  },
+  "target_id": "proposition"
+}

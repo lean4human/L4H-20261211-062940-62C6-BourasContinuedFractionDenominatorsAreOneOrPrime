@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three is included and produces a one-element fold. Natural indices below three lie outside the assertion.",
+      "clause": "index-and-domain",
+      "conclusion": "The lower bound governs the denominator assertion at each admissible index.",
+      "definitions": "The first component of the OEIS offset is the starting index. The second is OEIS indexing metadata.",
+      "dependencies": "The natural number order and the coercion to rationals supply the index condition and arithmetic domain.",
+      "hypotheses": "The lower bound is the sole index hypothesis. It includes all natural indices at or above three.",
+      "nonvacuity": "Index three is an explicit element of the quantified domain and is the first example in the entry.",
+      "quantifiers": "The outer binder ranges over all natural indices, and the implication restricts it to those at least three.",
+      "scope_and_credit": "The index range and rational reading come from Mohammed Bouras’s Name, Offset and Example fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three there is one map. At index four the fold applies the map at three before the map at two.",
+      "clause": "rational-tails",
+      "conclusion": "The fold returns exactly the complete inner tail at index two, ready for the outer reciprocal.",
+      "definitions": "Each step subtracts the successor index divided by the following tail from the current index. The initial rational value is the outer index plus five.",
+      "dependencies": "The standard natural number range and right fold specify the order. Explicit rational coercions determine the meaning of division.",
+      "hypotheses": "The lower index bound makes the list length the index minus two. The recurrence is evaluated in the rationals.",
+      "nonvacuity": "A comparison tail is the index minus the index divided by its predecessor. These comparison tails satisfy the same recurrence, are positive above index two, and vanish at index two. The terminal tail is strictly larger than its comparison value. Each recurrence map is strictly increasing on positive inputs, so all actual tails are positive.",
+      "quantifiers": "For each admissible index, the right fold evaluates the maps at successive indices from one below it down to two.",
+      "scope_and_credit": "The terminal shift, subtraction signs and increasing numerators match Bouras’s displayed nested fraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the reciprocal reduces to eight thirteenths. At index five it reduces to thirteen fifths.",
+      "clause": "reduced-denominator",
+      "conclusion": "The local natural number represents the sequence value and is the quantity used in the final disjunction.",
+      "definitions": "The rational reciprocal is formed first. Its normalized denominator is a strictly positive natural number in lowest terms.",
+      "dependencies": "The rational denominator accessor uses the normalized representation of the computed rational value.",
+      "hypotheses": "The outer tail is strictly positive by the recurrence comparison, so taking its reciprocal is legitimate.",
+      "nonvacuity": "The index-three example gives denominator thirteen, confirming both the reciprocal and its reduction convention.",
+      "quantifiers": "For each natural index covered by the implication, the local denominator is determined by that index alone.",
+      "scope_and_credit": "The denominator convention follows the Name and Bouras’s worked rational fractions in the Example field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first listed denominator thirteen illustrates the prime branch. The denominator one is also allowed and occurs in the data.",
+      "clause": "one-or-prime",
+      "conclusion": "The proposition has the original affirmative direction and asserts exactly that each term equals one or is prime.",
+      "definitions": "Being prime is natural number primality applied to the normalized denominator. The disjunction explicitly allows one.",
+      "dependencies": "Natural equality, disjunction and natural primality express the final clause. The denominator depends on the rational fold.",
+      "hypotheses": "The index lower bound gives the domain for the assertion. The disjuncts apply to the denominator computed at that index.",
+      "nonvacuity": "Both branches are represented in the published terms. The universal assertion covers all admissible indices beyond these examples as well.",
+      "quantifiers": "The conclusion is asserted for every admissible natural index. The quantified objects are indices of the sequence.",
+      "scope_and_credit": "This clause is Bouras’s first conjecture. The archived repeated-prime witness addresses his second conjecture about uniqueness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c819bce98cbad5a6d2c0391efd8b7760bf86a1c859be9f867e7fa4bf5e00f00",
+  "repository": "lean4human/L4H-20261211-062940-62C6-BourasContinuedFractionDenominatorsAreOneOrPrime",
+  "reviewer_operation": "site-review-sIW6O-b0OYj5Y_n4Qj0sm_r0kQKXs4TJnJhzNMmD3F0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text accounts for the entire first conjecture in Bouras’s OEIS entry. The Name supplies the nested fraction with terminal value equal to the index plus five, the Offset fixes the first index at three, and the first numbered comment supplies the disjunction for every reduced positive denominator. The second numbered comment and the separately signed record-value conjecture are separate original questions. The data and examples check the interpretation of the definition. The formula section gives an alternative description of the same sequence.",
+  "source_digest": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7",
+  "target_id": "proposition"
+}
