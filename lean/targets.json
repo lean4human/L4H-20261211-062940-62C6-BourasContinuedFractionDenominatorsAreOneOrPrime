@@ -24,6 +24,30 @@
           "value": "这条猜想断言 Bouras 连分数数列中每个化简后的正分母都等于一或是素数。"
         }
       },
+      "review": {
+        "boundary_cases": "At index three, the fold applies only the map for index two to the terminal value eight, producing the reduced fraction eight thirteenths.",
+        "correspondence": {
+          "conclusion": "At each admissible index the reduced positive denominator is one or is a natural prime.",
+          "correspondence": "A right fold over the consecutive natural indices starting at two makes the deepest application first. Lean then takes the normalized denominator of the reciprocal.",
+          "definitions": "Rational recursion builds the inner continued fraction from its terminal value. The reciprocal is reduced and the positive denominator is extracted.",
+          "hypotheses": "The sole restriction on the universally quantified natural index is that it be at least three, as required by the offset.",
+          "reviewer": "site-review-sIW6O-b0OYj5Y_n4Qj0sm_r0kQKXs4TJnJhzNMmD3F0",
+          "scope": "This is the whole first conjecture. The second conjecture addresses the multiplicity of each eligible prime, and the separately signed comment addresses record values.",
+          "source_statement": "The Name and Offset of OEIS entry A372763 define the sequence starting at three. Conjecture One in Comments asserts the property for every term."
+        },
+        "dependencies": "The target uses rational arithmetic and normalized denominators, standard lists with a right fold, and natural primality. Its two imports are both from Mathlib.",
+        "domains": "The index and the normalized denominator are natural numbers. The terminal value, all recurrence operations, and the outer reciprocal use rational arithmetic.",
+        "evidence": {
+          "audit_sha256": "9475c2feadbc0b629a60a2c83009d2100a58f49ba5f40fa2b116fc1fa69d4b85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c819bce98cbad5a6d2c0391efd8b7760bf86a1c859be9f867e7fa4bf5e00f00"
+        },
+        "nonvacuity": "Index three satisfies the only domain condition. A comparison tail is the index minus the index divided by its predecessor. These comparison tails satisfy the same recurrence, are positive above index two, and vanish at index two. The terminal tail is strictly larger than its comparison value. Each recurrence map is strictly increasing on positive inputs, so all actual tails are positive.",
+        "preparer": "site-publication-2fae674121e1d1cb1ca0fb8d8dbfb3d40ed1c9ef",
+        "reviewer": "site-review-sIW6O-b0OYj5Y_n4Qj0sm_r0kQKXs4TJnJhzNMmD3F0",
+        "source_sha256": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7",
+        "target_digest": "4fd0118e8b59653118a0f728b9a9039b9482e992180af7d6c81bca2fb6e48c46"
+      },
       "source": {
         "authors": [
           "Mohammed Bouras"
@@ -34,7 +58,7 @@
         "revision": "2fae674121e1d1cb1ca0fb8d8dbfb3d40ed1c9ef",
         "sha256": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fd0118e8b59653118a0f728b9a9039b9482e992180af7d6c81bca2fb6e48c46"
     }
   }
