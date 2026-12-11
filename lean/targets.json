@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062940-62C6-BourasContinuedFractionDenominatorsAreOneOrPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 3$, define rational tails in descending order by\n\n$$t_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad(k=n-1,\\ldots,2).$$\n\nLet $a(n)$ be the positive denominator of $1/t_2$ in lowest terms. The conjecture asserts that\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\implies \\bigl(a(n)=1\\lor\\operatorname{Prime}(a(n))\\bigr).$$",
+          "title": "Bouras’s first conjecture on continued fraction denominators in OEIS A372763",
+          "value": "The conjecture constrains each reduced positive denominator in Bouras’s continued fraction sequence to one or a prime."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 3$，按下标递减的顺序定义有理数尾项\n\n$$t_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad(k=n-1,\\ldots,2).$$\n\n记 $a(n)$ 为 $1/t_2$ 化为最简分数后的正分母。猜想断言每一项都等于一或是素数。\n\n$$\\forall n\\in\\mathbb{N},\\quad n\\ge 3\\implies \\bigl(a(n)=1\\lor\\operatorname{Prime}(a(n))\\bigr).$$",
+          "title": "Bouras 关于 OEIS A372763 连分数分母的第一条猜想",
+          "value": "这条猜想断言 Bouras 连分数数列中每个化简后的正分母都等于一或是素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammed Bouras"
+        ],
+        "locator": "On-Line Encyclopedia of Integer Sequences entry A372763, Conjecture One in Comments, with the sequence defined in Name and Offset.",
+        "path": "README.md",
+        "prior_credit": "Mohammed Bouras introduced the denominator sequence and posed the conjecture in his On-Line Encyclopedia of Integer Sequences entry.",
+        "revision": "2fae674121e1d1cb1ca0fb8d8dbfb3d40ed1c9ef",
+        "sha256": "ec447fe71306b12951348fdf141469336d956c0298d54c4069f45d665b723cd7"
+      },
+      "state": "preparing",
+      "target_digest": "4fd0118e8b59653118a0f728b9a9039b9482e992180af7d6c81bca2fb6e48c46"
+    }
+  }
 }
