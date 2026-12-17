@@ -2,7 +2,7 @@ import Target
 import Mathlib
 
 /-!
-# Bouras's continued-fraction denominators (OEIS A372763) are 1 or prime
+Bouras's continued-fraction denominators (OEIS A372763) are 1 or prime
 
 Proof sketch.
 * Forward Möbius product: the fold equals ((L+1)s - (L+2)L) / (R(L+1)s - (L+2)R(L)),
@@ -15,7 +15,6 @@ Proof sketch.
 * Small cases 3 ≤ n ≤ 23 are checked by kernel computation.
 -/
 
-namespace Bouras62C6
 
 def Rp : ℕ → ℤ × ℤ
   | 0 => (0, 1)
@@ -230,9 +229,7 @@ theorem large (i : ℕ) (hi : 21 ≤ i) :
 theorem aux (q : ℚ) (v : ℕ) (h : q.den = v) (hv : v = 1 ∨ Nat.Prime v) :
     q.den = 1 ∨ Nat.Prime q.den := h ▸ hv
 
-end Bouras62C6
 
-open Bouras62C6 in
 theorem wishpool_solution : wishpool_target_prop := by
   intro n hn
   dsimp only
